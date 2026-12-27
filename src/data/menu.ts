@@ -46,7 +46,6 @@ export interface MenuItem {
   featured?: boolean;
   badge?: string;
   allowAddons?: boolean;
-  visualKind?: "fridge" | "hotdog" | "bauru";
 }
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -200,21 +199,23 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Bauru",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-file.jpg",
+    imageAlt: "Bauru tradicional na chapa do Big Food Truck",
     shortNote: "Pão, muçarela, presunto e tomate.",
     price: 12,
     allowAddons: true,
-    visualKind: "bauru",
   },
   {
     id: "hot-dog",
     name: "Hot Dog",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-egg.jpg",
+    imageAlt: "Hot Dog completo na chapa do Big Food Truck",
     shortNote:
       "Pão, salsicha, milho, ervilha, mostarda, ketchup, maionese e alface.",
     price: 22,
     allowAddons: true,
-    visualKind: "hotdog",
   },
 
   // PORÇÕES (6)
@@ -321,9 +322,10 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Outras Bebidas",
     category: "bebidas",
     categoryLabel: "Bebidas",
+    image: "/images/menu-refrigerantes.jpg",
+    imageAlt: "Bebidas geladas disponíveis no Big Food Truck em Pinheiro Preto",
     shortNote:
       "Água, bebidas da geladeira e outras opções disponíveis no dia — consulte pelo WhatsApp.",
-    visualKind: "fridge",
   },
 ];
 
