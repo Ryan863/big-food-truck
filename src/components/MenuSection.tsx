@@ -165,9 +165,9 @@ export function MenuSection() {
                 return (
                   <article
                     key={`featured-${item.id}`}
-                    className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#0D0C0B]/10 bg-white shadow-xs transition-shadow hover:shadow-md"
+                    className="group flex flex-col overflow-hidden rounded-xl border border-[#0D0C0B]/10 bg-white shadow-xs transition-shadow hover:shadow-md"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#181614]">
+                    <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#181614]">
                       {item.image && (
                         <Image
                           src={item.image}
@@ -206,22 +206,24 @@ export function MenuSection() {
                       </button>
                     </div>
 
-                    <div className="p-4">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h4 className="font-serif text-xl font-bold uppercase text-[#0D0C0B]">
-                          {item.name}
-                        </h4>
-                        <span className="shrink-0 font-serif text-lg font-bold text-[#B87A14] tabular-nums">
-                          {item.sizes && item.sizePrices
-                            ? `A partir de ${priceLabel}`
-                            : item.price
-                              ? priceLabel
-                              : "Sob consulta"}
-                        </span>
+                    <div className="flex flex-1 flex-col justify-between p-4">
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <h4 className="font-serif text-lg font-bold uppercase leading-snug text-[#0D0C0B]">
+                            {item.name}
+                          </h4>
+                          <span className="shrink-0 font-serif text-base font-bold text-[#B87A14] tabular-nums">
+                            {item.sizes && item.sizePrices
+                              ? `${priceLabel}+`
+                              : item.price
+                                ? priceLabel
+                                : "Sob consulta"}
+                          </span>
+                        </div>
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#0D0C0B]/70">
+                          {item.shortNote}
+                        </p>
                       </div>
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#0D0C0B]/70">
-                        {item.shortNote}
-                      </p>
                     </div>
                   </article>
                 );

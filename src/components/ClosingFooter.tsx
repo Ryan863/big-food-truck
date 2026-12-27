@@ -171,8 +171,41 @@ export function ClosingFooter() {
         </div>
       </section>
 
-      {/* Rodapé editorial em 4 colunas */}
-      <footer className="relative overflow-hidden border-t border-[#F2B035]/30 bg-[#0A0A09] pt-16 pb-10 text-[#F7F3EA]">
+      {/* Rodapé editorial em 4 colunas com borda superior de queijo cheddar derretendo */}
+      <footer className="relative overflow-hidden bg-[#0A0A09] pt-24 pb-10 text-[#F7F3EA] sm:pt-28">
+        {/* Queijo derretendo na divisória superior — contido no topo, sem interferir no conteúdo do rodapé */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 left-0 z-20 select-none overflow-hidden leading-none"
+        >
+          <svg
+            viewBox="0 0 1440 68"
+            preserveAspectRatio="none"
+            className="block h-11 w-full drop-shadow-[0_6px_14px_rgba(242,176,53,0.3)] sm:h-14"
+          >
+            <defs>
+              <linearGradient id="cheeseDripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FFD466" />
+                <stop offset="55%" stopColor="#F2B035" />
+                <stop offset="100%" stopColor="#C97A10" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#cheeseDripGrad)"
+              d="M0,0 L1440,0 L1440,10 C1408,10 1396,34 1378,34 C1360,34 1354,12 1326,12 C1298,12 1288,52 1266,52 C1244,52 1238,14 1204,14 C1170,14 1158,28 1138,28 C1118,28 1108,10 1072,10 C1038,10 1028,44 1006,44 C984,44 976,12 940,12 C906,12 894,60 870,60 C846,60 838,14 802,14 C768,14 756,30 734,30 C712,30 704,11 668,11 C634,11 622,48 598,48 C574,48 566,13 530,13 C496,13 484,26 462,26 C440,26 432,12 394,12 C358,12 346,56 322,56 C298,56 290,14 252,14 C218,14 206,36 184,36 C162,36 154,11 118,11 C84,11 72,44 50,44 C28,44 20,12 0,12 Z"
+            />
+            {/* Brilho sutil de queijo derretido nas gotas principais */}
+            <path
+              fill="none"
+              stroke="#FFF3C4"
+              strokeOpacity="0.45"
+              strokeWidth="2"
+              strokeLinecap="round"
+              d="M46,24 C45,32 46,37 49,39 M318,28 C317,39 318,47 321,50 M594,24 C593,34 594,40 597,42 M866,28 C865,41 866,50 869,54 M1262,26 C1261,36 1262,43 1265,46"
+            />
+          </svg>
+        </div>
+
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
             <div className="lg:col-span-4">

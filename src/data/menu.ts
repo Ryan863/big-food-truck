@@ -55,6 +55,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Salada",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-egg.jpg",
+    imageAlt: "X-Salada raiz em pão liso prensado na chapa do Big Food Truck",
     shortNote:
       "Pão, hambúrguer, muçarela, presunto, milho, ervilha, alface e tomate.",
     price: 22,
@@ -65,6 +67,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Bacon",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-bacon.jpg",
+    imageAlt: "X-Bacon raiz em pão liso prensado com bacon crocante e queijo derretido",
     shortNote:
       "Pão, hambúrguer, bacon, muçarela, presunto, milho, alface e tomate.",
     price: 35,
@@ -75,6 +79,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Calabresa",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-file.jpg",
+    imageAlt: "X-Calabresa raiz na chapa em pão liso prensado do Big Food Truck",
     shortNote:
       "Pão, hambúrguer, calabresa, muçarela, presunto, milho, alface e tomate.",
     price: 35,
@@ -85,6 +91,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Egg",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-egg.jpg",
+    imageAlt: "X-Egg raiz em pão liso prensado com ovo na chapa, milho, presunto e queijo",
     shortNote:
       "Pão, maionese, hambúrguer, ovo, muçarela, presunto, milho e tomate.",
     price: 25,
@@ -95,6 +103,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Filé Acebolado",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-file.jpg",
+    imageAlt: "X-Filé Acebolado em pão liso prensado com tiras de filé, cebola, muçarela e pepino",
     shortNote: "Pão, filé, muçarela, tomate e pepino.",
     price: 40,
     allowAddons: true,
@@ -104,6 +114,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Calabacon",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-bacon.jpg",
+    imageAlt: "X-Calabacon raiz em pão liso prensado com bacon e calabresa",
     shortNote:
       "Pão, maionese, hambúrguer, calabresa, bacon, muçarela, presunto, alface e tomate.",
     price: 40,
@@ -114,6 +126,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Super Frango",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-file.jpg",
+    imageAlt: "X-Super Frango em pão liso prensado com filé de frango, bacon e cheddar",
     shortNote:
       "Pão, maionese, hambúrguer, filé de frango, bacon, muçarela, presunto, cheddar, alface e tomate.",
     price: 40,
@@ -124,6 +138,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Tudo",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-bacon.jpg",
+    imageAlt: "X-Tudo completo em pão liso prensado do Big Food Truck",
     shortNote:
       "Pão, hambúrguer, bacon, calabresa, frango, ovo, salsicha, ovo de codorna, cheddar e alface.",
     price: 50,
@@ -134,6 +150,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Coração",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-egg.jpg",
+    imageAlt: "X-Coração raiz na chapa em pão liso prensado do Big Food Truck",
     shortNote:
       "Pão, coração, presunto, muçarela, milho, ervilha, alface e tomate.",
     price: 35,
@@ -144,8 +162,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Especial da Casa",
     category: "lanches",
     categoryLabel: "Lanches",
-    image: "/images/menu-hamburguer.jpg",
-    imageAlt: "X-Especial da Casa, lanche duplo do Big Food Truck em Pinheiro Preto - SC",
+    image: "/images/menu-x-bacon.jpg",
+    imageAlt: "X-Especial da Casa em pão liso prensado do Big Food Truck em Pinheiro Preto - SC",
     shortNote:
       "Pão, 2 hambúrgueres, 2 fatias de presunto, 2 ovos, bacon, calabresa, cheddar, ovo de codorna, alface, tomate e pepino.",
     price: 50,
@@ -158,6 +176,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Frango",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-file.jpg",
+    imageAlt: "X-Frango raiz em pão liso prensado com batata palha do Big Food Truck",
     shortNote:
       "Pão, frango, presunto, muçarela, batata palha, milho, ervilha, alface e tomate.",
     price: 35,
@@ -168,6 +188,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "X-Burguer",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-egg.jpg",
+    imageAlt: "X-Burguer clássico em pão liso prensado do Big Food Truck",
     shortNote: "Pão, hambúrguer, presunto e queijo.",
     price: 17,
     allowAddons: true,
@@ -177,6 +199,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Bauru",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-file.jpg",
+    imageAlt: "Bauru tradicional na chapa do Big Food Truck",
     shortNote: "Pão, muçarela, presunto e tomate.",
     price: 12,
     allowAddons: true,
@@ -186,6 +210,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Hot Dog",
     category: "lanches",
     categoryLabel: "Lanches",
+    image: "/images/menu-x-egg.jpg",
+    imageAlt: "Hot Dog completo na chapa do Big Food Truck",
     shortNote:
       "Pão, salsicha, milho, ervilha, mostarda, ketchup, maionese e alface.",
     price: 22,
@@ -209,8 +235,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Batata Frita c/ Cheddar, Bacon e Queijo",
     category: "porcoes",
     categoryLabel: "Porções",
-    image: "/images/batata-cheddar-real.jpg",
-    imageAlt: "Batata frita com cheddar do Big Food Truck em Pinheiro Preto",
+    image: "/images/menu-batata.jpg",
+    imageAlt: "Batata frita crocante servida com cheddar, bacon e queijo do Big Food Truck",
     shortNote:
       "Coberta com cheddar, bacon crocante e queijo. Tamanhos P, M ou G.",
     sizes: ["P", "M", "G"],
@@ -249,9 +275,9 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Filé de Tilápia",
     category: "porcoes",
     categoryLabel: "Porções",
-    image: "/images/tilapia-real.jpg",
+    image: "/images/menu-tilapia.jpg",
     imageAlt:
-      "Porção real de filé de tilápia com batata frita e limão do Big Food Truck",
+      "Porção de filé de tilápia empanado dourado com limão do Big Food Truck",
     shortNote:
       "Porção servida em opção P, M ou Combo 300g. Valor sob consulta.",
     sizes: ["P", "M", "Combo 300g"],
@@ -296,6 +322,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Outras Bebidas",
     category: "bebidas",
     categoryLabel: "Bebidas",
+    image: "/images/menu-refrigerantes.jpg",
+    imageAlt: "Bebida gelada servida no Big Food Truck em Pinheiro Preto",
     shortNote:
       "Consulte outras opções de bebidas disponíveis no momento pelo WhatsApp.",
   },
