@@ -1,6 +1,6 @@
 import { BUSINESS, type OrderModality, type PaymentMethod } from "./business";
 
-export type MenuCategory = "lanches-pastel" | "porcoes" | "bebidas";
+export type MenuCategory = "lanches" | "porcoes" | "bebidas";
 
 export type PortionSize = "P" | "M" | "Combo 300g";
 
@@ -11,7 +11,7 @@ export interface MenuCategoryTab {
 
 export const MENU_TABS: MenuCategoryTab[] = [
   { id: "todos", label: "Todos" },
-  { id: "lanches-pastel", label: "Lanches & Pastel" },
+  { id: "lanches", label: "Lanches" },
   { id: "porcoes", label: "Porções" },
   { id: "bebidas", label: "Bebidas" },
 ];
@@ -38,22 +38,13 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "hamburgueres-lanches",
     name: "Hambúrgueres Raiz & Lanches",
-    category: "lanches-pastel",
-    categoryLabel: "Lanches & Pastel",
+    category: "lanches",
+    categoryLabel: "Lanches",
     image: "/images/menu-hamburguer.jpg",
-    imageAlt: "Hambúrguer raiz artesanal suculento servido em tábua escura",
+    imageAlt:
+      "Hambúrguer raiz artesanal e lanches na chapa do Big Food Truck em Pinheiro Preto (PP)",
     shortNote:
       "Preparo na chapa na hora. Consulte os sabores disponíveis e valores no WhatsApp.",
-  },
-  {
-    id: "pastel",
-    name: "Pastel",
-    category: "lanches-pastel",
-    categoryLabel: "Lanches & Pastel",
-    image: "/images/menu-pastel.jpg",
-    imageAlt: "Pastéis dourados e crocantes recém-fritos sobre papel kraft",
-    shortNote:
-      "Pastel frito na hora. Consulte os sabores do dia e valores pelo WhatsApp.",
   },
   {
     id: "file-de-tilapia",
@@ -61,7 +52,8 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "porcoes",
     categoryLabel: "Porções",
     image: "/images/menu-tilapia.jpg",
-    imageAlt: "Porção de filé de tilápia empanado dourado com limão",
+    imageAlt:
+      "Porção de filé de tilápia empanado dourado com limão em Pinheiro Preto (PP)",
     shortNote:
       "Porção servida em opção P, M ou Combo 300g. Valores sob consulta.",
     sizes: ["P", "M", "Combo 300g"],

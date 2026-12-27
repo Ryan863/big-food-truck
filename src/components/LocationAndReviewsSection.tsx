@@ -86,7 +86,7 @@ export function LocationAndReviewsSection() {
               </div>
 
               <h2 className="font-serif text-3xl font-semibold leading-tight text-[#111111] sm:text-4xl">
-                Na Praça de Pinheiro Preto, fácil de chegar.
+                Na Praça de Pinheiro Preto (PP), fácil de chegar.
               </h2>
 
               <div className="mt-6 flex items-start gap-3.5 rounded-md border border-[#111111]/10 bg-[#F7F4EE] p-5">

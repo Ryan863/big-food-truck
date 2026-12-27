@@ -36,7 +36,7 @@ export function HeroSection() {
       <div className="pointer-events-none absolute inset-0">
         <Image
           src="/images/hero-desktop.jpg"
-          alt="Hambúrguer raiz artesanal servido na chapa do Big Food Truck em Pinheiro Preto - SC"
+          alt="Hambúrguer raiz, lanches e porções do Big Food Truck na Praça de Pinheiro Preto (PP) - SC"
           fill
           priority
           sizes="100vw"
@@ -44,7 +44,7 @@ export function HeroSection() {
         />
         <Image
           src="/images/hero-mobile.jpg"
-          alt="Hambúrguer raiz artesanal servido na chapa do Big Food Truck"
+          alt="Hambúrguer raiz, lanches e porções do Big Food Truck na Praça de Pinheiro Preto (PP) - SC"
           fill
           priority
           sizes="100vw"
@@ -71,14 +71,17 @@ export function HeroSection() {
           </div>
 
           <h1 className="hero-stagger font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.015em] text-[#F7F4EE] sm:text-5xl md:text-6xl">
-            Hambúrguer raiz, porções caprichadas e bebida gelada{" "}
-            <em className="font-normal italic text-[#F2B035]">na praça</em>.
+            Hambúrguer raiz, lanches e porções na{" "}
+            <em className="font-normal italic text-[#F2B035]">
+              Praça de Pinheiro Preto (PP)
+            </em>
+            .
           </h1>
 
           <p className="hero-stagger mt-5 max-w-xl text-base leading-relaxed text-[#F7F4EE]/80 sm:text-lg">
-            Lanches, pastel, porções de filé de tilápia, polenta com queijo,
-            batata e queijo frito (P, M ou 300g), além de chopp e refrigerantes
-            com atendimento no local, retirada e delivery.
+            Lanches na chapa, porções de filé de tilápia, polenta com queijo,
+            batata e queijo frito (P, M ou 300g), chopp e refrigerantes com
+            atendimento no local, retirada e delivery em Pinheiro Preto.
           </p>
 
           <div className="hero-stagger mt-8 flex flex-wrap items-center gap-3.5">

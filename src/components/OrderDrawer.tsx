@@ -121,8 +121,8 @@ export function OrderDrawer() {
                 Seu pedido ainda está vazio.
               </p>
               <p className="mt-2 text-sm text-[#F7F4EE]/70">
-                Adicione lanches, pastel, porções ou bebidas do cardápio para
-                montar o resumo do WhatsApp.
+                Adicione lanches, porções ou bebidas do cardápio para montar o
+                resumo do WhatsApp.
               </p>
               <a
                 href="#cardapio"
@@ -284,7 +284,7 @@ export function OrderDrawer() {
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Ex.: sabor do pastel, sabor do refrigerante ou detalhes do lanche..."
+                  placeholder="Ex.: sabor do refrigerante, detalhes do lanche ou ponto do hambúrguer..."
                   className="w-full rounded-md border border-white/15 bg-[#1A1917] px-3.5 py-2.5 text-sm text-[#F7F4EE] placeholder:text-[#F7F4EE]/40 focus:border-[#F2B035] focus:outline-none"
                 />
               </div>

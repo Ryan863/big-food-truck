@@ -1,7 +1,7 @@
 export const BUSINESS = {
   name: "Big Food Truck",
-  subtitle: "Lanches e Pastel",
-  eyebrow: "PRAÇA DE PINHEIRO PRETO - SC • LANCHES E PASTEL",
+  subtitle: "Lanches e Porções",
+  eyebrow: "PRAÇA DE PINHEIRO PRETO (PP) - SC • LANCHES E PORÇÕES",
   phoneDisplay: "(49) 99176-9846",
   phoneHref: "tel:+5549991769846",
   whatsappNumber: "5549991769846",

@@ -5,7 +5,7 @@ const ORDER_STEPS = [
     number: "01",
     title: "Escolha no Cardápio ou Catálogo",
     description:
-      "Navegue pelas categorias de lanches, pastel, porções e bebidas ou abra o catálogo oficial no WhatsApp.",
+      "Navegue pelas categorias de lanches, porções e bebidas ou abra o catálogo oficial no WhatsApp.",
   },
   {
     number: "02",

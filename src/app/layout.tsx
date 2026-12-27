@@ -18,41 +18,47 @@ const bodyFont = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const SITE_URL = "https://big-food-truck.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://big-food-truck.vercel.app"),
-  title: "Big Food Truck | Lanches, Pastel e Porções em Pinheiro Preto - SC",
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
+  title: "Big Food Truck | Lanches e Porções em Pinheiro Preto (PP) - SC",
   description:
-    "Hambúrguer raiz, lanches, pastel, porções (filé de tilápia, polenta com queijo, batata e queijo frito), chopp e refrigerantes na Praça de Pinheiro Preto - SC. Atendimento no local, retirada e delivery.",
+    "Lanches, hambúrgueres raiz, porções (tilápia, polenta, batata e queijo frito), chopp e refrigerantes na Praça de Pinheiro Preto (PP) - SC. Consumo no local, retirada e delivery.",
   keywords: [
+    "lanches em Pinheiro Preto",
+    "lanches em pp",
+    "porções em Pinheiro Preto",
+    "delivery em Pinheiro Preto",
     "Big Food Truck",
-    "Pinheiro Preto",
-    "hambúrguer raiz",
-    "lanches Pinheiro Preto",
-    "pastel Pinheiro Preto",
-    "porções Pinheiro Preto",
-    "chopp",
+    "hambúrguer raiz Pinheiro Preto",
     "food truck Pinheiro Preto",
+    "chopp Pinheiro Preto",
   ],
   openGraph: {
-    title: "Big Food Truck — Lanches e Pastel na Praça de Pinheiro Preto, SC",
+    title: "Big Food Truck | Lanches e Porções em Pinheiro Preto (PP) - SC",
     description:
-      "Monte seu pedido no cardápio interativo e envie direto pelo WhatsApp (49) 99176-9846. Atendimento no local, retirada e delivery.",
+      "Lanches, hambúrgueres raiz, porções (tilápia, polenta, batata e queijo frito), chopp e refrigerantes na Praça de Pinheiro Preto (PP) - SC.",
     type: "website",
     locale: "pt_BR",
+    url: SITE_URL,
     images: [
       {
         url: "/images/hero-desktop.jpg",
         width: 1600,
         height: 900,
-        alt: "Hambúrguer raiz artesanal do Big Food Truck em Pinheiro Preto - SC",
+        alt: "Hambúrguer raiz, lanches e porções do Big Food Truck em Pinheiro Preto (PP) - SC",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Big Food Truck | Lanches e Pastel em Pinheiro Preto - SC",
+    title: "Big Food Truck | Lanches e Porções em Pinheiro Preto (PP) - SC",
     description:
-      "Hambúrguer raiz, porções caprichadas e bebida gelada na Praça de Pinheiro Preto - SC.",
+      "Lanches, hambúrgueres raiz, porções e bebida gelada na Praça de Pinheiro Preto (PP) - SC.",
     images: ["/images/hero-desktop.jpg"],
   },
   robots: {
@@ -66,12 +72,15 @@ const jsonLd = {
   "@type": "FastFoodRestaurant",
   name: BUSINESS.name,
   description:
-    "Lanchonete e Food Truck na Praça de Pinheiro Preto - SC com hambúrgueres raiz, lanches, pastel, porções P/M ou combo 300g, chopp e refrigerantes.",
+    "Lanchonete e Food Truck na Praça de Pinheiro Preto (PP) - SC com hambúrgueres raiz, lanches, porções P/M ou combo 300g, chopp e refrigerantes.",
   telephone: "+55-49-99176-9846",
-  url: BUSINESS.instagramUrl,
+  url: SITE_URL,
+  image: `${SITE_URL}/images/hero-desktop.jpg`,
   sameAs: [BUSINESS.instagramUrl],
-  servesCuisine: ["Hambúrgueres", "Lanches", "Pastel", "Porções"],
-  paymentAccepted: "Cartão de crédito, Cartão de débito, Pagamento por aproximação (NFC)",
+  servesCuisine: ["Hambúrgueres", "Lanches", "Porções"],
+  areaServed: "Pinheiro Preto - SC",
+  paymentAccepted:
+    "Cartão de crédito, Cartão de débito, Pagamento por aproximação (NFC)",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Av. Mal. Castelo Branco - Centro / Praça de Pinheiro Preto",
@@ -99,6 +108,41 @@ const jsonLd = {
     "@type": "AggregateRating",
     ratingValue: "5.0",
     reviewCount: 2,
+  },
+  hasMenu: {
+    "@type": "Menu",
+    name: "Cardápio Big Food Truck",
+    hasMenuSection: [
+      {
+        "@type": "MenuSection",
+        name: "Lanches e Hambúrgueres",
+        hasMenuItem: [
+          {
+            "@type": "MenuItem",
+            name: "Hambúrgueres Raiz e Lanches",
+          },
+        ],
+      },
+      {
+        "@type": "MenuSection",
+        name: "Porções (P, M ou Combo 300g)",
+        hasMenuItem: [
+          { "@type": "MenuItem", name: "Filé de Tilápia" },
+          { "@type": "MenuItem", name: "Polenta com Queijo" },
+          { "@type": "MenuItem", name: "Batata Frita" },
+          { "@type": "MenuItem", name: "Queijo Frito" },
+        ],
+      },
+      {
+        "@type": "MenuSection",
+        name: "Bebidas",
+        hasMenuItem: [
+          { "@type": "MenuItem", name: "Chopp" },
+          { "@type": "MenuItem", name: "Refrigerantes" },
+          { "@type": "MenuItem", name: "Outras Bebidas" },
+        ],
+      },
+    ],
   },
 };
 
