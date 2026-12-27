@@ -9,9 +9,12 @@ import {
   ExternalLink,
   Minus,
   Plus,
+  Refrigerator,
+  Sandwich,
   Search,
   ShoppingBag,
   Sparkles,
+  UtensilsCrossed,
 } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import {
@@ -336,7 +339,7 @@ export function MenuSection() {
                 >
                   <div>
                     <div className="flex items-start gap-4">
-                      {item.image && (
+                      {item.image ? (
                         <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#181614]">
                           <Image
                             src={item.image}
@@ -345,6 +348,34 @@ export function MenuSection() {
                             sizes="80px"
                             className="object-cover"
                           />
+                        </div>
+                      ) : (
+                        <div
+                          className="flex h-20 w-20 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-[#F2B035]/30 bg-gradient-to-br from-[#1C1917] to-[#0D0C0B] px-1 text-center text-[#F2B035]"
+                          aria-hidden="true"
+                        >
+                          {item.visualKind === "fridge" ? (
+                            <>
+                              <Refrigerator className="h-7 w-7 stroke-[1.75]" />
+                              <span className="text-[9px] font-bold uppercase tracking-wider text-[#F7F3EA]/80">
+                                Geladeira
+                              </span>
+                            </>
+                          ) : item.visualKind === "bauru" ? (
+                            <>
+                              <Sandwich className="h-7 w-7 stroke-[1.75]" />
+                              <span className="text-[9px] font-bold uppercase tracking-wider text-[#F7F3EA]/80">
+                                Na Chapa
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <UtensilsCrossed className="h-7 w-7 stroke-[1.75]" />
+                              <span className="text-[9px] font-bold uppercase tracking-wider text-[#F7F3EA]/80">
+                                Hot Dog
+                              </span>
+                            </>
+                          )}
                         </div>
                       )}
 
