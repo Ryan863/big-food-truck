@@ -41,7 +41,7 @@ export function ShowcaseSection() {
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md border border-white/10 bg-[#1A1917]">
               <Image
                 src="/images/showcase-chapa.jpg"
-                alt="Hambúrguer raiz, porções crocantes e chopp gelado do Big Food Truck em Pinheiro Preto (PP)"
+                alt="Hambúrguer raiz, porções crocantes e chopp gelado do Big Food Truck em Pinheiro Preto - SC"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover"
@@ -71,7 +71,7 @@ export function ShowcaseSection() {
             </div>
 
             <h2 className="font-serif text-3xl font-semibold leading-[1.1] text-[#F7F4EE] sm:text-4xl lg:text-5xl">
-              Da chapa à mesa da Praça de Pinheiro Preto (PP).
+              Da chapa à mesa da Praça de Pinheiro Preto.
             </h2>
 
             <div className="mt-10 divide-y divide-white/10 border-y border-white/10">

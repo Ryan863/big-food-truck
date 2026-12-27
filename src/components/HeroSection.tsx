@@ -36,7 +36,7 @@ export function HeroSection() {
       <div className="pointer-events-none absolute inset-0">
         <Image
           src="/images/hero-desktop.jpg"
-          alt="Hambúrguer raiz, lanches e porções do Big Food Truck na Praça de Pinheiro Preto (PP) - SC"
+          alt="Hambúrguer raiz, lanches e porções do Big Food Truck na Praça de Pinheiro Preto - SC"
           fill
           priority
           sizes="100vw"
@@ -44,7 +44,7 @@ export function HeroSection() {
         />
         <Image
           src="/images/hero-mobile.jpg"
-          alt="Hambúrguer raiz, lanches e porções do Big Food Truck na Praça de Pinheiro Preto (PP) - SC"
+          alt="Hambúrguer raiz, lanches e porções do Big Food Truck na Praça de Pinheiro Preto - SC"
           fill
           priority
           sizes="100vw"
@@ -73,7 +73,7 @@ export function HeroSection() {
           <h1 className="hero-stagger font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.015em] text-[#F7F4EE] sm:text-5xl md:text-6xl">
             Hambúrguer raiz, lanches e porções na{" "}
             <em className="font-normal italic text-[#F2B035]">
-              Praça de Pinheiro Preto (PP)
+              Praça de Pinheiro Preto
             </em>
             .
           </h1>

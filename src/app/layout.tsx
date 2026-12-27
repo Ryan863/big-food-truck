@@ -25,12 +25,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  title: "Big Food Truck | Lanches e Porções em Pinheiro Preto (PP) - SC",
+  title: "Big Food Truck | Lanches e Porções em Pinheiro Preto - SC",
   description:
-    "Lanches, hambúrgueres raiz, porções (tilápia, polenta, batata e queijo frito), chopp e refrigerantes na Praça de Pinheiro Preto (PP) - SC. Consumo no local, retirada e delivery.",
+    "Lanches, hambúrgueres raiz, porções (tilápia, polenta, batata e queijo frito), chopp e refrigerantes na Praça de Pinheiro Preto - SC. Consumo no local, retirada e delivery.",
   keywords: [
     "lanches em Pinheiro Preto",
-    "lanches em pp",
     "porções em Pinheiro Preto",
     "delivery em Pinheiro Preto",
     "Big Food Truck",
@@ -39,9 +38,9 @@ export const metadata: Metadata = {
     "chopp Pinheiro Preto",
   ],
   openGraph: {
-    title: "Big Food Truck | Lanches e Porções em Pinheiro Preto (PP) - SC",
+    title: "Big Food Truck | Lanches e Porções em Pinheiro Preto - SC",
     description:
-      "Lanches, hambúrgueres raiz, porções (tilápia, polenta, batata e queijo frito), chopp e refrigerantes na Praça de Pinheiro Preto (PP) - SC.",
+      "Lanches, hambúrgueres raiz, porções (tilápia, polenta, batata e queijo frito), chopp e refrigerantes na Praça de Pinheiro Preto - SC.",
     type: "website",
     locale: "pt_BR",
     url: SITE_URL,
@@ -50,15 +49,15 @@ export const metadata: Metadata = {
         url: "/images/hero-desktop.jpg",
         width: 1600,
         height: 900,
-        alt: "Hambúrguer raiz, lanches e porções do Big Food Truck em Pinheiro Preto (PP) - SC",
+        alt: "Hambúrguer raiz, lanches e porções do Big Food Truck em Pinheiro Preto - SC",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Big Food Truck | Lanches e Porções em Pinheiro Preto (PP) - SC",
+    title: "Big Food Truck | Lanches e Porções em Pinheiro Preto - SC",
     description:
-      "Lanches, hambúrgueres raiz, porções e bebida gelada na Praça de Pinheiro Preto (PP) - SC.",
+      "Lanches, hambúrgueres raiz, porções e bebida gelada na Praça de Pinheiro Preto - SC.",
     images: ["/images/hero-desktop.jpg"],
   },
   robots: {
@@ -72,7 +71,7 @@ const jsonLd = {
   "@type": "FastFoodRestaurant",
   name: BUSINESS.name,
   description:
-    "Lanchonete e Food Truck na Praça de Pinheiro Preto (PP) - SC com hambúrgueres raiz, lanches, porções P/M ou combo 300g, chopp e refrigerantes.",
+    "Lanchonete e Food Truck na Praça de Pinheiro Preto - SC com hambúrgueres raiz, lanches, porções P/M ou combo 300g, chopp e refrigerantes.",
   telephone: "+55-49-99176-9846",
   url: SITE_URL,
   image: `${SITE_URL}/images/hero-desktop.jpg`,

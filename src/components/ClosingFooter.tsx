@@ -11,7 +11,7 @@ export function ClosingFooter() {
         <div className="pointer-events-none absolute inset-0">
           <Image
             src="/images/closing-cta.jpg"
-            alt="Big Food Truck — lanches, porções e delivery na Praça de Pinheiro Preto (PP) - SC"
+            alt="Big Food Truck — lanches, porções e delivery na Praça de Pinheiro Preto - SC"
             fill
             sizes="100vw"
             className="object-cover object-center opacity-50"
@@ -27,8 +27,8 @@ export function ClosingFooter() {
             {BUSINESS.eyebrow}
           </p>
           <h2 className="mt-4 font-serif text-4xl font-semibold leading-[1.08] text-[#F7F4EE] sm:text-5xl lg:text-6xl">
-            Bateu a fome em Pinheiro Preto (PP)? Peça seus lanches e porções
-            pelo WhatsApp.
+            Bateu a fome em Pinheiro Preto? Peça seus lanches e porções pelo
+            WhatsApp.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#F7F4EE]/75 sm:text-base">
             Atendimento na praça, retirada ou delivery (inclusive sem contato)
@@ -62,7 +62,7 @@ export function ClosingFooter() {
           <div className="flex flex-col items-start gap-3">
             <Image
               src="/images/logo-big-food-truck.png"
-              alt="Logo oficial Big Food Truck — Lanches e Porções em Pinheiro Preto (PP)"
+              alt="Logo oficial Big Food Truck — Lanches e Porções em Pinheiro Preto"
               width={130}
               height={108}
               className="h-12 w-auto object-contain"

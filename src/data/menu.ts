@@ -42,7 +42,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryLabel: "Lanches",
     image: "/images/menu-hamburguer.jpg",
     imageAlt:
-      "Hambúrguer raiz artesanal e lanches na chapa do Big Food Truck em Pinheiro Preto (PP)",
+      "Hambúrguer raiz artesanal e lanches na chapa do Big Food Truck em Pinheiro Preto - SC",
     shortNote:
       "Preparo na chapa na hora. Consulte os sabores disponíveis e valores no WhatsApp.",
   },
@@ -53,7 +53,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryLabel: "Porções",
     image: "/images/menu-tilapia.jpg",
     imageAlt:
-      "Porção de filé de tilápia empanado dourado com limão em Pinheiro Preto (PP)",
+      "Porção de filé de tilápia empanado dourado com limão em Pinheiro Preto - SC",
     shortNote:
       "Porção servida em opção P, M ou Combo 300g. Valores sob consulta.",
     sizes: ["P", "M", "Combo 300g"],

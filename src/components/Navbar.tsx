@@ -38,7 +38,7 @@ export function Navbar() {
         >
           <Image
             src="/images/logo-big-food-truck.png"
-            alt="Logo oficial Big Food Truck — Lanches e Porções em Pinheiro Preto (PP)"
+            alt="Logo oficial Big Food Truck — Lanches e Porções em Pinheiro Preto"
             width={140}
             height={117}
             priority

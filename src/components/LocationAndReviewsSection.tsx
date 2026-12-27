@@ -86,7 +86,7 @@ export function LocationAndReviewsSection() {
               </div>
 
               <h2 className="font-serif text-3xl font-semibold leading-tight text-[#111111] sm:text-4xl">
-                Na Praça de Pinheiro Preto (PP), fácil de chegar.
+                Na Praça de Pinheiro Preto, fácil de chegar.
               </h2>
 
               <div className="mt-6 flex items-start gap-3.5 rounded-md border border-[#111111]/10 bg-[#F7F4EE] p-5">
@@ -133,6 +133,18 @@ export function LocationAndReviewsSection() {
                 <p className="mt-3.5 text-xs leading-relaxed text-[#111111]/75">
                   {BUSINESS.hours.notice}
                 </p>
+              </div>
+
+              {/* Embedded Google Map */}
+              <div className="mt-5 overflow-hidden rounded-md border border-[#111111]/12 bg-[#EDE8DE]">
+                <iframe
+                  title="Mapa de localização do Big Food Truck na Praça de Pinheiro Preto - SC"
+                  src={BUSINESS.googleMapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="h-60 w-full border-0 sm:h-64"
+                />
               </div>
             </div>
 

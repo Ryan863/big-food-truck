@@ -1,7 +1,7 @@
 export const BUSINESS = {
   name: "Big Food Truck",
   subtitle: "Lanches e Porções",
-  eyebrow: "PRAÇA DE PINHEIRO PRETO (PP) - SC • LANCHES E PORÇÕES",
+  eyebrow: "PRAÇA DE PINHEIRO PRETO - SC • LANCHES E PORÇÕES",
   phoneDisplay: "(49) 99176-9846",
   phoneHref: "tel:+5549991769846",
   whatsappNumber: "5549991769846",
@@ -16,6 +16,8 @@ export const BUSINESS = {
     "https://www.google.com/maps/dir/?api=1&destination=Big+Food+Truck%2C+Av.+Mal.+Castelo+Branco%2C+Centro%2C+Pinheiro+Preto+-+SC",
   googleMapsPlaceUrl:
     "https://www.google.com/maps/search/?api=1&query=Big+Food+Truck+Pinheiro+Preto+SC",
+  googleMapsEmbedUrl:
+    "https://www.google.com/maps?q=Big+Food+Truck,+Av.+Mal.+Castelo+Branco,+Centro,+Pinheiro+Preto+-+SC&output=embed",
   googleRating: {
     score: "5,0",
     numericScore: 5.0,
