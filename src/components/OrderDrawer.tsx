@@ -46,6 +46,7 @@ export function OrderDrawer() {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
     PAYMENT_METHODS[0]
   );
+  const [changeFor, setChangeFor] = useState("");
   const [deliveryAddress, setDeliveryAddress] = useState("");
   const [notes, setNotes] = useState("");
   const [showPreview, setShowPreview] = useState(false);
@@ -82,6 +83,7 @@ export function OrderDrawer() {
       })),
       modality,
       paymentMethod,
+      changeFor: paymentMethod === "Dinheiro" ? changeFor : undefined,
       customerName,
       notes,
       deliveryAddress: isDelivery ? deliveryAddress : undefined,
@@ -90,6 +92,7 @@ export function OrderDrawer() {
       items,
       modality,
       paymentMethod,
+      changeFor,
       customerName,
       notes,
       deliveryAddress,
@@ -376,12 +379,12 @@ export function OrderDrawer() {
                 </div>
               )}
 
-              {/* Payment Method (Pix, Cartão de crédito, Cartão de débito) */}
+              {/* Payment Method (Pix, Dinheiro) */}
               <div>
                 <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F7F3EA]/60">
                   Forma de Pagamento
                 </p>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   {PAYMENT_METHODS.map((method) => {
                     const active = paymentMethod === method;
                     return (
@@ -401,6 +404,25 @@ export function OrderDrawer() {
                     );
                   })}
                 </div>
+
+                {paymentMethod === "Dinheiro" && (
+                  <div className="mt-2.5">
+                    <label
+                      htmlFor="change-for"
+                      className="mb-1 block text-[11px] font-semibold text-[#F7F3EA]/65"
+                    >
+                      Precisa de troco para quanto? (opcional)
+                    </label>
+                    <input
+                      id="change-for"
+                      type="text"
+                      value={changeFor}
+                      onChange={(e) => setChangeFor(e.target.value)}
+                      placeholder="Ex.: R$ 50 ou R$ 100"
+                      className="w-full rounded-md border border-white/15 bg-[#141311] px-3.5 py-2 text-sm text-[#F7F3EA] placeholder:text-[#F7F3EA]/40 focus:border-[#F2B035] focus:outline-none"
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Notes */}

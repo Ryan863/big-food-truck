@@ -5,8 +5,8 @@ import {
   ArrowRight,
   ArrowUp,
   AtSign,
+  Banknote,
   Clock,
-  CreditCard,
   ExternalLink,
   MapPin,
   MessageCircle,
@@ -129,8 +129,8 @@ export function ClosingFooter() {
 
             <ul className="mt-8 flex flex-wrap gap-2.5 text-xs font-semibold text-[#F7F3EA]/85">
               <li className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5">
-                <CreditCard className="h-3.5 w-3.5 text-[#F2B035]" aria-hidden="true" />
-                Pix · Crédito · Débito
+                <Banknote className="h-3.5 w-3.5 text-[#F2B035]" aria-hidden="true" />
+                Pix · Dinheiro
               </li>
               <li className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 tabular-nums">
                 <Clock className="h-3.5 w-3.5 text-[#F2B035]" aria-hidden="true" />
@@ -221,12 +221,12 @@ export function ClosingFooter() {
                 Praça Municipal de Pinheiro Preto - SC.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {["Pix", "Crédito", "Débito"].map((badge) => (
+                {["Pix", "Dinheiro"].map((badge) => (
                   <span
                     key={badge}
                     className="inline-flex items-center gap-1.5 rounded border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-[#F7F3EA]/85"
                   >
-                    <CreditCard className="h-3 w-3 text-[#F2B035]" aria-hidden="true" />
+                    <Banknote className="h-3 w-3 text-[#F2B035]" aria-hidden="true" />
                     {badge}
                   </span>
                 ))}

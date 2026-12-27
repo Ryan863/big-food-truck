@@ -1,9 +1,9 @@
 import {
   ArrowRight,
   AtSign,
+  Banknote,
   CheckCircle2,
   Clock,
-  CreditCard,
   ExternalLink,
   MapPin,
   MessageCircle,
@@ -121,11 +121,11 @@ export function LocationAndReviewsSection() {
               </ul>
 
               <div className="mt-6 flex items-center gap-2.5 rounded-lg border border-[#0D0C0B]/10 bg-white px-4 py-3 text-xs font-semibold text-[#0D0C0B]/85">
-                <CreditCard
+                <Banknote
                   className="h-4 w-4 shrink-0 text-[#B87A14] stroke-[1.75]"
                   aria-hidden="true"
                 />
-                <span>Aceitamos Pix, Cartão de crédito e Cartão de débito.</span>
+                <span>Aceitamos Pix e dinheiro (não aceitamos cartão).</span>
               </div>
             </div>
 

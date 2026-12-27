@@ -1,8 +1,8 @@
 import Image from "next/image";
 import {
   Armchair,
+  Banknote,
   Car,
-  CreditCard,
   ExternalLink,
   MapPin,
   Star,
@@ -107,14 +107,14 @@ export function ShowcaseSection() {
           <SpotlightCard className="p-6">
             <div className="flex h-full flex-col justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#F2B035]/30 bg-[#F2B035]/10 text-[#F2B035]">
-                <CreditCard className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
+                <Banknote className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
               </div>
               <div>
                 <h3 className="font-serif text-2xl font-bold uppercase text-[#F7F3EA]">
-                  Pix, Crédito e Débito
+                  Pix e Dinheiro
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#F7F3EA]/70">
-                  Pagamento prático no local, na retirada no balcão ou no
+                  Pagamento prático via Pix ou dinheiro no local, retirada ou
                   delivery.
                 </p>
               </div>

@@ -367,6 +367,7 @@ export interface WhatsAppOrderPayload {
   items: OrderSummaryItem[];
   modality: OrderModality;
   paymentMethod: PaymentMethod;
+  changeFor?: string;
   customerName?: string;
   notes?: string;
   deliveryAddress?: string;
@@ -428,7 +429,11 @@ export function buildWhatsAppOrderMessage(
     lines.push(`*Endereço:* ${payload.deliveryAddress.trim()}`);
   }
 
-  lines.push(`*Pagamento:* ${payload.paymentMethod}`);
+  const paymentLine =
+    payload.paymentMethod === "Dinheiro" && payload.changeFor?.trim()
+      ? `Dinheiro (troco para ${payload.changeFor.trim()})`
+      : payload.paymentMethod;
+  lines.push(`*Pagamento:* ${paymentLine}`);
   lines.push("--------------------------------");
   lines.push("*ITENS DO PEDIDO:*");
 

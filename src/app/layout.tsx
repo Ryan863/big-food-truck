@@ -105,7 +105,7 @@ const jsonLd = {
       sameAs: [BUSINESS.instagramUrl],
       servesCuisine: ["Hambúrgueres", "Lanches", "Porções"],
       areaServed: "Pinheiro Preto - SC",
-      paymentAccepted: "Pix, Cartão de crédito, Cartão de débito",
+      paymentAccepted: "Pix, Dinheiro",
       address: {
         "@type": "PostalAddress",
         streetAddress: "Av. Mal. Castelo Branco, 1258 - Centro",
