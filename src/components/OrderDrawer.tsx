@@ -67,6 +67,10 @@ export function OrderDrawer() {
 
   const isDelivery = modality === "Delivery";
 
+  const onSiteOnlyEntries = items.filter((entry) => entry.item.onSiteOnly);
+  const onSiteBlocked =
+    onSiteOnlyEntries.length > 0 && modality !== "Consumir no local";
+
   const orderPayload = useMemo(
     () => ({
       items: items.map((entry) => ({
@@ -318,6 +322,40 @@ export function OrderDrawer() {
                 </div>
               </div>
 
+              {/* Aviso: itens servidos apenas no local */}
+              {onSiteBlocked && (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-[#F2B035]/50 bg-[#F2B035]/10 p-3.5"
+                >
+                  <p className="text-sm font-bold text-[#F2B035]">
+                    Chopp é servido apenas no local, na hora.
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#F7F3EA]/80">
+                    Não fazemos retirada nem delivery de chopp. Escolha “Consumir no
+                    local” ou remova o chopp do pedido para enviar.
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setModality("Consumir no local")}
+                      className="min-h-[38px] rounded-md bg-[#F2B035] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0D0C0B] hover:bg-[#D9961E] cursor-pointer"
+                    >
+                      Consumir no local
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onSiteOnlyEntries.forEach((e) => removeItem(e.cartKey))
+                      }
+                      className="min-h-[38px] rounded-md border border-white/25 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F7F3EA] hover:border-[#F2B035] cursor-pointer"
+                    >
+                      Remover chopp
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Delivery Address */}
               {isDelivery && (
                 <div>
@@ -455,10 +493,16 @@ export function OrderDrawer() {
           )}
 
           <a
-            href={whatsappUrl}
+            href={onSiteBlocked ? undefined : whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-[#F2B035] px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#0D0C0B] transition-colors hover:bg-[#D9961E]"
+            aria-disabled={onSiteBlocked}
+            onClick={(e) => {
+              if (onSiteBlocked) e.preventDefault();
+            }}
+            className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-[#F2B035] px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#0D0C0B] transition-colors hover:bg-[#D9961E] ${
+              onSiteBlocked ? "pointer-events-none opacity-40" : ""
+            }`}
           >
             <span>
               {items.length > 0

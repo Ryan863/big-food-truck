@@ -77,12 +77,6 @@ export const STRUCTURE_FEATURES: StructureFeature[] = [
       "Vagas gratuitas na rua e no local na Av. Mal. Castelo Branco, 1258.",
   },
   {
-    id: "acessibilidade",
-    title: "Banheiro acessível para cadeirantes",
-    description:
-      "Estrutura preparada na praça para receber diferentes públicos com conforto.",
-  },
-  {
     id: "ambiente",
     title: "Famílias com crianças & grupos",
     description:

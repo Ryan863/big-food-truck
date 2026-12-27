@@ -52,7 +52,7 @@
 }
 
 .animate-marquee {
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 38s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee {
@@ -72,9 +72,31 @@
   animation: spin-slow 6s linear infinite;
 }
 
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--ember-drift, 20px), -420px, 0) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.ember {
+  animation: ember-rise var(--ember-dur, 9s) ease-in infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-spin-slow {
+  .animate-spin-slow,
+  .ember {
     animation: none;
+  }
+  .ember {
+    opacity: 0.35;
   }
 }

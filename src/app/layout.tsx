@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   title: "Big Food Truck | Lanches e Porções em Pinheiro Preto - SC",
   description:
-    "Lanches na chapa a partir de R$ 12, porções (batata frita, porção mista GG, tilápia, polenta e queijo frito), chopp e refrigerantes na Praça Municipal de Pinheiro Preto - SC. Consumo no local, retirada e delivery.",
+    "Lanches na chapa a partir de R$ 12, porções (batata frita, porção mista GG, tilápia e queijo frito) e refrigerantes na Praça Municipal de Pinheiro Preto - SC. Chopp na hora, apenas no local. Consumo no local, retirada e delivery.",
   keywords: [
     "lanches em Pinheiro Preto",
     "porções em Pinheiro Preto",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Big Food Truck | Lanches e Porções em Pinheiro Preto - SC",
     description:
-      "Lanches na chapa, porções P, M, G e GG, chopp e refrigerantes na Av. Mal. Castelo Branco, 1258 — Praça Municipal de Pinheiro Preto - SC.",
+      "Lanches na chapa, porções P, M, G e GG e refrigerantes na Av. Mal. Castelo Branco, 1258 — Praça Municipal de Pinheiro Preto - SC.",
     type: "website",
     locale: "pt_BR",
     url: SITE_URL,
@@ -71,7 +71,7 @@ const jsonLd = {
   "@type": "FastFoodRestaurant",
   name: BUSINESS.name,
   description:
-    "Lanchonete e Food Truck na Praça Municipal de Pinheiro Preto - SC com lanches na chapa, porções P/M/G e GG, chopp e refrigerantes.",
+    "Lanchonete e Food Truck na Praça Municipal de Pinheiro Preto - SC com lanches na chapa, porções P/M/G e GG, chopp (apenas no local) e refrigerantes.",
   telephone: "+55-49-99176-9846",
   url: SITE_URL,
   image: `${SITE_URL}/images/hero-desktop.jpg`,
@@ -199,7 +199,6 @@ const jsonLd = {
           { "@type": "MenuItem", name: "Porção Mista GG" },
           { "@type": "MenuItem", name: "Petisco Misto GG" },
           { "@type": "MenuItem", name: "Filé de Tilápia" },
-          { "@type": "MenuItem", name: "Polenta com Queijo" },
           { "@type": "MenuItem", name: "Queijo Frito" },
         ],
       },
@@ -207,7 +206,7 @@ const jsonLd = {
         "@type": "MenuSection",
         name: "Bebidas",
         hasMenuItem: [
-          { "@type": "MenuItem", name: "Chopp" },
+          { "@type": "MenuItem", name: "Chopp (apenas no local)" },
           { "@type": "MenuItem", name: "Refrigerantes" },
           { "@type": "MenuItem", name: "Outras Bebidas" },
         ],

@@ -29,6 +29,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0D0C0B]/88 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
         <Link
@@ -111,13 +112,15 @@ export function Navbar() {
           </button>
         </div>
       </div>
+    </header>
 
+      {/* Fora do <header>: backdrop-filter cria um novo containing block e quebra o position:fixed */}
       {mobileOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Menu mobile"
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0D0C0B] px-6 py-6 lg:hidden"
+          className="fixed inset-0 z-[70] flex h-[100dvh] flex-col justify-between overflow-y-auto bg-[#0D0C0B] px-6 py-6 lg:hidden"
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <Image
@@ -172,6 +175,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

@@ -11,6 +11,7 @@ import {
   Phone,
 } from "lucide-react";
 import { BUSINESS, STRUCTURE_FEATURES } from "@/data/business";
+import { MapEmbed } from "./MapEmbed";
 
 export function LocationAndReviewsSection() {
   return (
@@ -76,16 +77,9 @@ export function LocationAndReviewsSection() {
                 </p>
               </div>
 
-              {/* Embedded Google Map */}
-              <div className="mt-5 overflow-hidden rounded-lg border border-[#0D0C0B]/12 bg-[#EDE6D8]">
-                <iframe
-                  title="Mapa de localização do Big Food Truck na Av. Mal. Castelo Branco, 1258 em Pinheiro Preto - SC"
-                  src={BUSINESS.googleMapsEmbedUrl}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                  className="h-60 w-full border-0 sm:h-64"
-                />
+              {/* Mapa incorporado (carrega ao entrar na tela) */}
+              <div className="mt-5">
+                <MapEmbed />
               </div>
             </div>
 

@@ -168,13 +168,15 @@ export function MenuSection() {
                     className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#0D0C0B]/10 bg-white shadow-xs transition-shadow hover:shadow-md"
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#181614]">
-                      <Image
-                        src={item.image}
-                        alt={item.imageAlt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                      {item.image && (
+                        <Image
+                          src={item.image}
+                          alt={item.imageAlt ?? item.name}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
                       {item.badge && (
                         <span className="absolute top-3 left-3 rounded-full bg-[#0D0C0B]/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#F2B035] backdrop-blur-sm">
                           {item.badge}
@@ -332,15 +334,17 @@ export function MenuSection() {
                 >
                   <div>
                     <div className="flex items-start gap-4">
-                      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#181614]">
-                        <Image
-                          src={item.image}
-                          alt={item.imageAlt}
-                          fill
-                          sizes="80px"
-                          className="object-cover"
-                        />
-                      </div>
+                      {item.image && (
+                        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#181614]">
+                          <Image
+                            src={item.image}
+                            alt={item.imageAlt ?? item.name}
+                            fill
+                            sizes="80px"
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
@@ -361,6 +365,11 @@ export function MenuSection() {
                         <p className="mt-1 font-serif text-xl font-bold text-[#0D0C0B] tabular-nums">
                           {priceLabel}
                         </p>
+                        {item.onSiteOnly && (
+                          <p className="mt-1.5 inline-block rounded bg-[#0D0C0B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#F2B035]">
+                            Apenas no local
+                          </p>
+                        )}
                       </div>
                     </div>
 

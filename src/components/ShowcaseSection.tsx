@@ -1,6 +1,6 @@
 import Image from "next/image";
 import {
-  Accessibility,
+  Armchair,
   Car,
   CreditCard,
   ExternalLink,
@@ -141,14 +141,14 @@ export function ShowcaseSection() {
 
               <div className="flex items-start gap-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F2B035]/30 bg-[#F2B035]/10 text-[#F2B035]">
-                  <Accessibility className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
+                  <Armchair className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold uppercase tracking-wide text-[#F7F3EA]">
-                    Banheiro Acessível
+                    Mesas ao Ar Livre
                   </h3>
                   <p className="mt-1 text-xs text-[#F7F3EA]/70">
-                    Acessibilidade para cadeirantes no espaço de atendimento.
+                    Mesas e cadeiras na calçada, em frente à Praça Municipal.
                   </p>
                 </div>
               </div>

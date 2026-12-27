@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import {
   ArrowRight,
   ArrowUp,
@@ -9,9 +10,9 @@ import {
   ExternalLink,
   MapPin,
   MessageCircle,
+  Truck,
 } from "lucide-react";
 import { BUSINESS } from "@/data/business";
-import { GlowingBorder } from "./motion/GlowingBorder";
 
 const FOOTER_LINKS = [
   { href: "#inicio", label: "Início" },
@@ -21,67 +22,159 @@ const FOOTER_LINKS = [
   { href: "#localizacao", label: "Mapa e Horários" },
 ];
 
+// Brasas decorativas (posições fixas = sem diferença server/client)
+const EMBERS = [
+  { left: 5, delay: 0, dur: 9, drift: 24 },
+  { left: 12, delay: 3.2, dur: 11, drift: -18 },
+  { left: 20, delay: 1.4, dur: 8, drift: 30 },
+  { left: 28, delay: 5.1, dur: 12, drift: -26 },
+  { left: 36, delay: 2.2, dur: 9.5, drift: 14 },
+  { left: 44, delay: 6.4, dur: 10, drift: -12 },
+  { left: 52, delay: 0.8, dur: 8.5, drift: 22 },
+  { left: 60, delay: 4.3, dur: 11.5, drift: -30 },
+  { left: 68, delay: 2.9, dur: 9, drift: 18 },
+  { left: 76, delay: 7.2, dur: 10.5, drift: -20 },
+  { left: 84, delay: 1.1, dur: 8, drift: 26 },
+  { left: 92, delay: 5.6, dur: 12, drift: -14 },
+];
+
 export function ClosingFooter() {
   return (
     <>
-      {/* Pre-Footer Atmospheric Closing CTA */}
-      <section className="relative overflow-hidden bg-[#0D0C0B] py-20 text-[#F7F3EA] sm:py-24">
-        <div className="pointer-events-none absolute inset-0">
+      {/* Pré-rodapé: fogo, brasas e fotos reais */}
+      <section className="relative isolate overflow-hidden bg-[#0D0C0B] py-20 text-[#F7F3EA] sm:py-28">
+        {/* Foto real da praça em duotone âmbar */}
+        <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
           <Image
-            src="/images/closing-cta.jpg"
-            alt="Big Food Truck — lanches, porções e delivery na Praça de Pinheiro Preto - SC"
+            src="/images/local-praca-real.jpg"
+            alt=""
             fill
             sizes="100vw"
-            className="object-cover object-center opacity-40"
+            className="object-cover object-center opacity-30 grayscale"
           />
+          <div className="absolute inset-0 bg-[#F2B035] mix-blend-color opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0D0C0B] via-[#0D0C0B]/72 to-[#0A0A09]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_105%,rgba(242,176,53,0.32),transparent_62%)]" />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-[#0A0A09] via-[#0D0C0B]/80 to-[#0D0C0B]/90"
-            aria-hidden="true"
+            className="absolute inset-0 opacity-70 [background-image:radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:22px_22px]"
+            style={{
+              maskImage:
+                "radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%)",
+            }}
           />
         </div>
 
-        <div className="reveal-section relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <GlowingBorder innerClassName="bg-[#141311]/95">
-            <div className="px-6 py-10 text-center sm:px-10 sm:py-12">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2B035]">
-                {BUSINESS.eyebrow}
-              </p>
-              <h2 className="mt-3 font-serif text-4xl font-bold uppercase leading-[1.04] text-[#F7F3EA] sm:text-5xl">
-                Bateu a fome em Pinheiro Preto? Peça direto pelo WhatsApp
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#F7F3EA]/75 sm:text-base">
-                Lanches na chapa, porções P, M, G e GG e bebida gelada todos os
-                dias das 17h30 às 22h30 — na praça, retirada ou delivery.
-              </p>
+        {/* Letreiro em contorno atrás do conteúdo */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-serif text-[30vw] font-bold uppercase leading-none text-transparent [-webkit-text-stroke:1px_rgba(242,176,53,0.16)] lg:text-[22rem]"
+        >
+          Fome?
+        </span>
 
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-                <a
-                  href={BUSINESS.whatsappDirectUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-[#F2B035] px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#0D0C0B] transition-colors hover:bg-[#D9961E]"
-                >
-                  <span>Chamar no WhatsApp</span>
-                  <ArrowRight className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />
-                </a>
+        {/* Brasas subindo */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-full overflow-hidden" aria-hidden="true">
+          {EMBERS.map((e, i) => (
+            <span
+              key={i}
+              className="ember absolute bottom-0 h-1.5 w-1.5 rounded-full bg-[#F2B035] blur-[1px]"
+              style={
+                {
+                  left: `${e.left}%`,
+                  "--ember-delay": `${e.delay}s`,
+                  "--ember-dur": `${e.dur}s`,
+                  "--ember-drift": `${e.drift}px`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
 
-                <Link
-                  href="#cardapio"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#F7F3EA] transition-colors hover:border-[#F2B035] hover:text-[#F2B035]"
-                >
-                  <span>Montar Pedido</span>
-                </Link>
-              </div>
+        <div className="reveal-section mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2B035]">
+              <span className="h-[1px] w-8 bg-[#F2B035]" aria-hidden="true" />
+              {BUSINESS.eyebrow}
+            </p>
+            <h2 className="mt-4 font-serif text-5xl font-bold uppercase leading-[0.98] text-[#F7F3EA] sm:text-6xl lg:text-7xl">
+              Bateu a fome em Pinheiro Preto?{" "}
+              <span className="text-[#F2B035]">Peça direto pelo WhatsApp</span>
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#F7F3EA]/75">
+              Lanches na chapa, porções P, M, G e GG e bebida gelada todos os
+              dias das 17h30 às 22h30 — na praça, retirada ou delivery.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href={BUSINESS.whatsappDirectUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-md bg-[#F2B035] px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#0D0C0B] shadow-[0_0_40px_-8px_rgba(242,176,53,0.7)] transition-colors hover:bg-[#D9961E]"
+              >
+                <MessageCircle className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />
+                <span>Chamar no WhatsApp</span>
+                <ArrowRight className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />
+              </a>
+
+              <Link
+                href="#cardapio"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-md border border-white/25 bg-white/[0.03] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#F7F3EA] backdrop-blur-sm transition-colors hover:border-[#F2B035] hover:text-[#F2B035]"
+              >
+                <span>Montar Pedido</span>
+              </Link>
             </div>
-          </GlowingBorder>
+
+            <ul className="mt-8 flex flex-wrap gap-2.5 text-xs font-semibold text-[#F7F3EA]/85">
+              <li className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5">
+                <CreditCard className="h-3.5 w-3.5 text-[#F2B035]" aria-hidden="true" />
+                Pix · Crédito · Débito
+              </li>
+              <li className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 tabular-nums">
+                <Clock className="h-3.5 w-3.5 text-[#F2B035]" aria-hidden="true" />
+                {BUSINESS.hours.mainHours}
+              </li>
+              <li className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5">
+                <Truck className="h-3.5 w-3.5 text-[#F2B035]" aria-hidden="true" />
+                Delivery
+              </li>
+            </ul>
+          </div>
+
+          {/* Fotos reais sobrepostas */}
+          <div className="relative mx-auto h-[21rem] w-full max-w-sm sm:h-[26rem] lg:col-span-5 lg:max-w-none">
+            <figure className="absolute top-0 left-0 w-[58%] -rotate-6 overflow-hidden rounded-xl border border-[#F2B035]/35 bg-[#141311] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)]">
+              <div className="relative aspect-[3/4]">
+                <Image
+                  src="/images/porcao-mista-real.jpg"
+                  alt="Porção Mista GG real do Big Food Truck"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 22vw"
+                  className="object-cover"
+                />
+              </div>
+            </figure>
+            <figure className="absolute right-0 bottom-0 w-[58%] rotate-[5deg] overflow-hidden rounded-xl border border-[#F2B035]/35 bg-[#141311] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)]">
+              <div className="relative aspect-[3/4]">
+                <Image
+                  src="/images/petisco-misto-real.jpg"
+                  alt="Petisco Misto GG real do Big Food Truck"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 22vw"
+                  className="object-cover"
+                />
+              </div>
+            </figure>
+          </div>
         </div>
       </section>
 
-      {/* Editorial 4-Column Footer */}
+      {/* Rodapé editorial em 4 colunas */}
       <footer className="relative overflow-hidden border-t border-[#F2B035]/30 bg-[#0A0A09] pt-16 pb-10 text-[#F7F3EA]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
-            {/* Brand Column */}
             <div className="lg:col-span-4">
               <Image
                 src="/images/logo-big-food-truck.png"
@@ -100,17 +193,13 @@ export function ClosingFooter() {
                     key={badge}
                     className="inline-flex items-center gap-1.5 rounded border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-[#F7F3EA]/85"
                   >
-                    <CreditCard
-                      className="h-3 w-3 text-[#F2B035]"
-                      aria-hidden="true"
-                    />
+                    <CreditCard className="h-3 w-3 text-[#F2B035]" aria-hidden="true" />
                     {badge}
                   </span>
                 ))}
               </div>
             </div>
 
-            {/* Quick Navigation */}
             <div className="lg:col-span-2">
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2B035]">
                 Navegação
@@ -129,24 +218,17 @@ export function ClosingFooter() {
               </ul>
             </div>
 
-            {/* Location & Hours */}
             <div className="lg:col-span-3">
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2B035]">
                 Onde Estamos
               </p>
               <div className="mt-4 space-y-3 text-sm text-[#F7F3EA]/75">
                 <p className="flex items-start gap-2.5">
-                  <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B035]"
-                    aria-hidden="true"
-                  />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B035]" aria-hidden="true" />
                   <span>{BUSINESS.address}</span>
                 </p>
                 <p className="flex items-start gap-2.5">
-                  <Clock
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B035]"
-                    aria-hidden="true"
-                  />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B035]" aria-hidden="true" />
                   <span className="tabular-nums">
                     {BUSINESS.hours.days} · {BUSINESS.hours.mainHours}
                   </span>
@@ -154,7 +236,6 @@ export function ClosingFooter() {
               </div>
             </div>
 
-            {/* Direct Channels */}
             <div className="lg:col-span-3">
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2B035]">
                 Atendimento &amp; Redes
@@ -166,13 +247,9 @@ export function ClosingFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[42px] items-center gap-2.5 rounded-md border border-white/12 bg-white/[0.03] px-3.5 py-2 text-xs font-semibold text-[#F7F3EA] tabular-nums transition-colors hover:border-[#F2B035] hover:text-[#F2B035]"
                 >
-                  <MessageCircle
-                    className="h-4 w-4 text-[#F2B035]"
-                    aria-hidden="true"
-                  />
+                  <MessageCircle className="h-4 w-4 text-[#F2B035]" aria-hidden="true" />
                   <span>WhatsApp {BUSINESS.phoneDisplay}</span>
                 </a>
-
                 <a
                   href={BUSINESS.instagramUrl}
                   target="_blank"
@@ -182,7 +259,6 @@ export function ClosingFooter() {
                   <AtSign className="h-4 w-4 text-[#F2B035]" aria-hidden="true" />
                   <span>Instagram {BUSINESS.instagramHandle}</span>
                 </a>
-
                 <a
                   href={BUSINESS.googleMapsDirectionsUrl}
                   target="_blank"
@@ -196,12 +272,10 @@ export function ClosingFooter() {
             </div>
           </div>
 
-          {/* Bottom Bar */}
           <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#F7F3EA]/50 sm:flex-row">
             <p>
               © {BUSINESS.name} — {BUSINESS.subtitle}. Pinheiro Preto, SC.
             </p>
-
             <a
               href="#inicio"
               className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F7F3EA]/70 transition-colors hover:text-[#F2B035]"
