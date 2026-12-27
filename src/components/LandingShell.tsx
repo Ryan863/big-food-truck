@@ -8,6 +8,7 @@ import { OrderProvider } from "@/context/OrderContext";
 import { Navbar } from "./Navbar";
 import { OrderDrawer } from "./OrderDrawer";
 import { FloatingOrderDock } from "./FloatingOrderDock";
+import { ScrollProgressBar } from "./motion/ScrollProgressBar";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -22,19 +23,30 @@ export function LandingShell({ children }: { children: ReactNode }) {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(".hero-stagger", {
-          y: 26,
+          y: 24,
           opacity: 0,
-          duration: 0.85,
-          stagger: 0.1,
+          duration: 0.8,
+          stagger: 0.09,
           ease: "power3.out",
           clearProps: "transform,opacity",
         });
 
+        gsap.to(".hero-watermark", {
+          y: -40,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#inicio",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
         gsap.utils.toArray<HTMLElement>(".reveal-section").forEach((el) => {
           gsap.from(el, {
-            y: 32,
+            y: 28,
             opacity: 0,
-            duration: 0.75,
+            duration: 0.7,
             ease: "power2.out",
             clearProps: "transform,opacity",
             scrollTrigger: {
@@ -47,15 +59,15 @@ export function LandingShell({ children }: { children: ReactNode }) {
 
         gsap.utils.toArray<HTMLElement>(".reveal-card").forEach((card, idx) => {
           gsap.from(card, {
-            y: 24,
+            y: 20,
             opacity: 0,
-            duration: 0.65,
-            delay: (idx % 3) * 0.06,
+            duration: 0.55,
+            delay: (idx % 3) * 0.05,
             ease: "power2.out",
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: card,
-              start: "top 88%",
+              start: "top 90%",
               once: true,
             },
           });
@@ -78,6 +90,7 @@ export function LandingShell({ children }: { children: ReactNode }) {
   return (
     <OrderProvider>
       <div ref={mainRef} className="relative min-h-screen">
+        <ScrollProgressBar />
         <Navbar />
         <main>{children}</main>
         <OrderDrawer />

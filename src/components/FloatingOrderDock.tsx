@@ -1,42 +1,55 @@
 "use client";
 
-import { MessageCircle, ShoppingBag } from "lucide-react";
+import { ArrowRight, MessageCircle, ShoppingBag } from "lucide-react";
 import { BUSINESS } from "@/data/business";
+import { formatCurrencyBRL } from "@/data/menu";
 import { useOrder } from "@/context/OrderContext";
 
 export function FloatingOrderDock() {
-  const { totalCount, openDrawer } = useOrder();
+  const { totalCount, knownSubtotal, openDrawer } = useOrder();
 
-  return (
-    <aside
-      aria-label="Acesso rápido ao pedido e WhatsApp"
-      className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2.5 sm:right-6 sm:bottom-6"
-    >
-      {totalCount > 0 && (
+  if (totalCount > 0) {
+    return (
+      <aside
+        aria-label="Resumo rápido do pedido"
+        className="fixed right-4 bottom-4 left-4 z-40 sm:left-auto sm:right-6 sm:bottom-6"
+      >
         <button
           type="button"
           onClick={openDrawer}
-          aria-label={`Abrir seu pedido com ${totalCount} ${totalCount === 1 ? "item" : "itens"}`}
-          className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#F2B035] bg-[#111111]/95 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2B035] shadow-xl backdrop-blur-md transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
+          className="flex min-h-[50px] w-full items-center justify-between gap-4 rounded-full border border-[#F2B035] bg-[#0D0C0B]/95 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#F7F3EA] shadow-2xl backdrop-blur-md transition-transform hover:scale-[1.02] active:scale-95 sm:w-auto cursor-pointer"
         >
-          <ShoppingBag className="h-4 w-4 stroke-[2]" aria-hidden="true" />
-          <span className="tabular-nums">Seu Pedido ({totalCount})</span>
-        </button>
-      )}
+          <span className="inline-flex items-center gap-2.5">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F2B035] text-[11px] font-bold text-[#0D0C0B] tabular-nums">
+              {totalCount}
+            </span>
+            <span>Ver Pedido</span>
+          </span>
 
+          <span className="inline-flex items-center gap-2 text-[#F2B035] tabular-nums">
+            {knownSubtotal > 0 ? formatCurrencyBRL(knownSubtotal) : "Finalizar"}
+            <ArrowRight className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />
+          </span>
+        </button>
+      </aside>
+    );
+  }
+
+  return (
+    <aside
+      aria-label="Atendimento rápido no WhatsApp"
+      className="fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6"
+    >
       <a
         href={BUSINESS.whatsappDirectUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar no WhatsApp do Big Food Truck"
-        className="group relative inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#111111]/90 text-[#F2B035] shadow-xl backdrop-blur-md transition-colors hover:border-[#F2B035] hover:bg-[#F2B035] hover:text-[#111111] sm:h-12 sm:w-auto sm:gap-2 sm:px-4"
+        className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#0D0C0B]/92 text-[#F2B035] shadow-xl backdrop-blur-md transition-colors hover:border-[#F2B035] hover:bg-[#F2B035] hover:text-[#0D0C0B] sm:w-auto sm:gap-2 sm:px-4"
       >
-        <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F2B035] opacity-70" />
-          <span className="relative inline-flex h-3 w-3 rounded-full bg-[#F2B035]" />
-        </span>
+        <ShoppingBag className="hidden" aria-hidden="true" />
         <MessageCircle className="h-5 w-5 stroke-[2]" aria-hidden="true" />
-        <span className="hidden text-xs font-semibold uppercase tracking-[0.14em] sm:inline">
+        <span className="hidden text-xs font-bold uppercase tracking-[0.14em] sm:inline">
           WhatsApp
         </span>
       </a>

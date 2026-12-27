@@ -1,7 +1,7 @@
 export const BUSINESS = {
   name: "Big Food Truck",
   subtitle: "Lanches e Porções",
-  eyebrow: "PRAÇA DE PINHEIRO PRETO - SC • LANCHES E PORÇÕES",
+  eyebrow: "PRAÇA MUNICIPAL • PINHEIRO PRETO - SC",
   phoneDisplay: "(49) 99176-9846",
   phoneHref: "tel:+5549991769846",
   whatsappNumber: "5549991769846",
@@ -10,14 +10,17 @@ export const BUSINESS = {
   whatsappCatalogUrl: "https://wa.me/c/5549991769846",
   instagramHandle: "@bigfoodtruck_pp",
   instagramUrl: "https://www.instagram.com/bigfoodtruck_pp/",
-  address: "Av. Mal. Castelo Branco — Centro / Praça de Pinheiro Preto, SC",
-  addressQuery: "Big Food Truck, Av. Mal. Castelo Branco, Centro, Pinheiro Preto - SC",
+  address:
+    "Av. Mal. Castelo Branco, 1258 — Centro / Praça Municipal de Pinheiro Preto, SC",
+  addressShort: "Av. Mal. Castelo Branco, 1258 — Centro, Pinheiro Preto - SC",
+  addressQuery:
+    "Big Food Truck, 1258 Av. Mal. Castelo Branco, Pinheiro Preto - SC",
   googleMapsDirectionsUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=Big+Food+Truck%2C+Av.+Mal.+Castelo+Branco%2C+Centro%2C+Pinheiro+Preto+-+SC",
+    "https://www.google.com/maps/dir/?api=1&destination=Big+Food+Truck%2C+1258+Av.+Mal.+Castelo+Branco%2C+Pinheiro+Preto+-+SC",
   googleMapsPlaceUrl:
     "https://www.google.com/maps/search/?api=1&query=Big+Food+Truck+Pinheiro+Preto+SC",
   googleMapsEmbedUrl:
-    "https://www.google.com/maps?q=Big+Food+Truck,+Av.+Mal.+Castelo+Branco,+Centro,+Pinheiro+Preto+-+SC&output=embed",
+    "https://www.google.com/maps?q=Big+Food+Truck,+1258+Av.+Mal.+Castelo+Branco,+Pinheiro+Preto+-+SC&output=embed",
   googleRating: {
     score: "5,0",
     numericScore: 5.0,
@@ -25,26 +28,25 @@ export const BUSINESS = {
   },
   hours: {
     days: "Segunda-feira a domingo",
+    mainHours: "17h30 às 22h30",
     instagramHours: "17h30 às 23h30",
-    googleMapsHours: "18h00 às 22h30",
     notice:
-      "Recomendamos confirmar pelo WhatsApp caso pretenda ir bem no início ou perto do fechamento.",
+      "Horário principal do cardápio: 17h30 às 22h30. Caso pretenda ir perto do fechamento, confirme pelo WhatsApp.",
   },
 } as const;
 
 export const ORDER_MODALITIES = [
   "Consumir no local",
-  "Retirada (takeout)",
+  "Retirada no balcão",
   "Delivery",
-  "Delivery sem contato",
 ] as const;
 
 export type OrderModality = (typeof ORDER_MODALITIES)[number];
 
 export const PAYMENT_METHODS = [
+  "Pix",
   "Cartão de crédito",
   "Cartão de débito",
-  "Aproximação (NFC)",
 ] as const;
 
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
@@ -60,7 +62,19 @@ export const STRUCTURE_FEATURES: StructureFeature[] = [
     id: "atendimento",
     title: "No local, retirada & delivery",
     description:
-      "Consuma na praça, retire no balcão (takeout) ou peça via delivery, incluindo entrega sem contato.",
+      "Consuma nas mesas ao ar livre da Praça Municipal, retire no balcão ou peça delivery em Pinheiro Preto.",
+  },
+  {
+    id: "pagamento",
+    title: "Pix, crédito e débito",
+    description:
+      "Pagamento facilitado via Pix ou cartões de crédito e débito no atendimento.",
+  },
+  {
+    id: "estacionamento",
+    title: "Estacionamento gratuito",
+    description:
+      "Vagas gratuitas na rua e no local na Av. Mal. Castelo Branco, 1258.",
   },
   {
     id: "acessibilidade",
@@ -69,21 +83,9 @@ export const STRUCTURE_FEATURES: StructureFeature[] = [
       "Estrutura preparada na praça para receber diferentes públicos com conforto.",
   },
   {
-    id: "estacionamento",
-    title: "Estacionamento gratuito",
-    description:
-      "Vagas gratuitas na rua e no local para quem vem de carro buscar ou ficar na praça.",
-  },
-  {
     id: "ambiente",
     title: "Famílias com crianças & grupos",
     description:
-      "Ambiente descontraído ao ar livre na Praça de Pinheiro Preto para reunir família e amigos.",
-  },
-  {
-    id: "pagamento",
-    title: "Crédito, débito e aproximação (NFC)",
-    description:
-      "Pagamento prático com cartões de crédito, cartões de débito e aproximação por NFC.",
+      "Ambiente ao ar livre em frente à Praça Municipal para reunir família e amigos.",
   },
 ];

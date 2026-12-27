@@ -23,7 +23,7 @@ const ORDER_STEPS = [
     number: "04",
     title: "Confirme Valores e Receba ou Retire",
     description:
-      "Nossa equipe confirma disponibilidade e valores na hora. Pague no crédito, débito ou aproximação (NFC).",
+      "Nossa equipe confirma disponibilidade e valores na hora. Pague no Pix, crédito ou débito.",
   },
 ];
 

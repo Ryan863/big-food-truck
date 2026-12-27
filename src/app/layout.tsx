@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Oswald, Plus_Jakarta_Sans } from "next/font/google";
 import { BUSINESS } from "@/data/business";
 import "./globals.css";
 
-const displayFont = Cormorant_Garamond({
+const displayFont = Oswald({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
   },
   title: "Big Food Truck | Lanches e Porções em Pinheiro Preto - SC",
   description:
-    "Lanches, hambúrgueres raiz, porções (tilápia, polenta, batata e queijo frito), chopp e refrigerantes na Praça de Pinheiro Preto - SC. Consumo no local, retirada e delivery.",
+    "Lanches na chapa a partir de R$ 12, porções (batata frita, porção mista GG, tilápia, polenta e queijo frito), chopp e refrigerantes na Praça Municipal de Pinheiro Preto - SC. Consumo no local, retirada e delivery.",
   keywords: [
     "lanches em Pinheiro Preto",
     "porções em Pinheiro Preto",
@@ -35,12 +34,13 @@ export const metadata: Metadata = {
     "Big Food Truck",
     "hambúrguer raiz Pinheiro Preto",
     "food truck Pinheiro Preto",
+    "porção mista Pinheiro Preto",
     "chopp Pinheiro Preto",
   ],
   openGraph: {
     title: "Big Food Truck | Lanches e Porções em Pinheiro Preto - SC",
     description:
-      "Lanches, hambúrgueres raiz, porções (tilápia, polenta, batata e queijo frito), chopp e refrigerantes na Praça de Pinheiro Preto - SC.",
+      "Lanches na chapa, porções P, M, G e GG, chopp e refrigerantes na Av. Mal. Castelo Branco, 1258 — Praça Municipal de Pinheiro Preto - SC.",
     type: "website",
     locale: "pt_BR",
     url: SITE_URL,
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Big Food Truck | Lanches e Porções em Pinheiro Preto - SC",
     description:
-      "Lanches, hambúrgueres raiz, porções e bebida gelada na Praça de Pinheiro Preto - SC.",
+      "Lanches, hambúrgueres raiz, porções e bebida gelada na Praça Municipal de Pinheiro Preto - SC.",
     images: ["/images/hero-desktop.jpg"],
   },
   robots: {
@@ -71,18 +71,17 @@ const jsonLd = {
   "@type": "FastFoodRestaurant",
   name: BUSINESS.name,
   description:
-    "Lanchonete e Food Truck na Praça de Pinheiro Preto - SC com hambúrgueres raiz, lanches, porções P/M ou combo 300g, chopp e refrigerantes.",
+    "Lanchonete e Food Truck na Praça Municipal de Pinheiro Preto - SC com lanches na chapa, porções P/M/G e GG, chopp e refrigerantes.",
   telephone: "+55-49-99176-9846",
   url: SITE_URL,
   image: `${SITE_URL}/images/hero-desktop.jpg`,
   sameAs: [BUSINESS.instagramUrl],
   servesCuisine: ["Hambúrgueres", "Lanches", "Porções"],
   areaServed: "Pinheiro Preto - SC",
-  paymentAccepted:
-    "Cartão de crédito, Cartão de débito, Pagamento por aproximação (NFC)",
+  paymentAccepted: "Pix, Cartão de crédito, Cartão de débito",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Av. Mal. Castelo Branco - Centro / Praça de Pinheiro Preto",
+    streetAddress: "Av. Mal. Castelo Branco, 1258 - Centro",
     addressLocality: "Pinheiro Preto",
     addressRegion: "SC",
     addressCountry: "BR",
@@ -99,7 +98,7 @@ const jsonLd = {
         "Saturday",
         "Sunday",
       ],
-      opens: "18:00",
+      opens: "17:30",
       closes: "22:30",
     },
   ],
@@ -110,25 +109,97 @@ const jsonLd = {
   },
   hasMenu: {
     "@type": "Menu",
-    name: "Cardápio Big Food Truck",
+    name: "Cardápio Oficial Big Food Truck",
     hasMenuSection: [
       {
         "@type": "MenuSection",
-        name: "Lanches e Hambúrgueres",
+        name: "Lanches",
         hasMenuItem: [
           {
             "@type": "MenuItem",
-            name: "Hambúrgueres Raiz e Lanches",
+            name: "X-Salada",
+            offers: { "@type": "Offer", price: "22.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Bacon",
+            offers: { "@type": "Offer", price: "35.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Calabresa",
+            offers: { "@type": "Offer", price: "35.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Egg",
+            offers: { "@type": "Offer", price: "25.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Filé Acebolado",
+            offers: { "@type": "Offer", price: "40.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Calabacon",
+            offers: { "@type": "Offer", price: "40.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Super Frango",
+            offers: { "@type": "Offer", price: "40.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Tudo",
+            offers: { "@type": "Offer", price: "50.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Coração",
+            offers: { "@type": "Offer", price: "35.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Especial da Casa",
+            offers: { "@type": "Offer", price: "50.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Frango",
+            offers: { "@type": "Offer", price: "35.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "X-Burguer",
+            offers: { "@type": "Offer", price: "17.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "Bauru",
+            offers: { "@type": "Offer", price: "12.00", priceCurrency: "BRL" },
+          },
+          {
+            "@type": "MenuItem",
+            name: "Hot Dog",
+            offers: { "@type": "Offer", price: "22.00", priceCurrency: "BRL" },
           },
         ],
       },
       {
         "@type": "MenuSection",
-        name: "Porções (P, M ou Combo 300g)",
+        name: "Porções",
         hasMenuItem: [
+          { "@type": "MenuItem", name: "Batata Frita (P, M, G)" },
+          {
+            "@type": "MenuItem",
+            name: "Batata Frita c/ Cheddar, Bacon e Queijo (P, M, G)",
+          },
+          { "@type": "MenuItem", name: "Porção Mista GG" },
+          { "@type": "MenuItem", name: "Petisco Misto GG" },
           { "@type": "MenuItem", name: "Filé de Tilápia" },
           { "@type": "MenuItem", name: "Polenta com Queijo" },
-          { "@type": "MenuItem", name: "Batata Frita" },
           { "@type": "MenuItem", name: "Queijo Frito" },
         ],
       },
@@ -155,7 +226,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${displayFont.variable} ${bodyFont.variable}`}
     >
-      <body className="min-h-screen bg-[#111111] text-[#F7F4EE] antialiased">
+      <body className="min-h-screen bg-[#0D0C0B] text-[#F7F3EA] antialiased">
         <div
           className="grain-overlay pointer-events-none fixed inset-0 z-50 opacity-[0.025]"
           aria-hidden="true"
