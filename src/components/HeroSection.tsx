@@ -83,6 +83,7 @@ export function HeroSection() {
           <h1 className="hero-stagger font-serif text-[2.7rem] font-bold uppercase leading-[0.98] tracking-tight text-[#F7F3EA] sm:text-6xl lg:text-7xl">
             Lanches raiz &{" "}
             <span className="text-[#F2B035]">porções na praça</span>
+            <span className="sr-only"> em Pinheiro Preto - SC</span>
           </h1>
 
           <p className="hero-stagger mt-4 max-w-lg text-[15px] leading-relaxed text-[#F7F3EA]/80 sm:text-lg">
