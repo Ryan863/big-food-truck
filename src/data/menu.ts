@@ -235,8 +235,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Batata Frita c/ Cheddar, Bacon e Queijo",
     category: "porcoes",
     categoryLabel: "Porções",
-    image: "/images/menu-batata.jpg",
-    imageAlt: "Batata frita crocante servida com cheddar, bacon e queijo do Big Food Truck",
+    image: "/images/menu-batata-cheddar.jpg",
+    imageAlt: "Porção de batata frita crocante coberta com cheddar cremoso, bacon crocante e queijo derretido",
     shortNote:
       "Coberta com cheddar, bacon crocante e queijo. Tamanhos P, M ou G.",
     sizes: ["P", "M", "G"],
